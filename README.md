@@ -1,7 +1,7 @@
 **API REST - Ejercicios de Entrenamiento**
 
 **Tema elegido:** Ejercicios de fuerza y acondicionamiento.
-Motivo: Elegí este tema porque quería practicar Node.js y Express trabajando con datos que puedo relacionar con entrenamiento físico, haciendo la experiencia más entretenida y práctica.
+**Motivo**: Elegí este tema porque quería practicar Node.js y Express trabajando con datos que puedo relacionar con entrenamiento físico, haciendo la experiencia más entretenida y práctica.
 
 Esta API REST permite Crear, Leer, Actualizar y Eliminar ejercicios de un archivo JSON que simula una base de datos.
 Incluye middlewares personalizados, consultas por params y query, y validaciones robustas para mantener los datos correctos.
@@ -143,6 +143,11 @@ Respuesta:
   "ayuda_entrenamiento": true
 }
 
+Respuesta si el dato es incorecto o no esta:
+{
+    "mensaje": "Ejercicio no encontrado"
+}
+
 GET – Filtrar por query
 
 Método: GET
@@ -166,6 +171,9 @@ Respuesta:
   }
 ]
 
+Respuesta si el dato es incorecto o no esta:
+[]
+
 POST – Crear un nuevo ejercicio
 
 Método: POST
@@ -174,6 +182,7 @@ URL: http://localhost:3000/api/ejercicios/
 
 Body → raw → JSON:
 
+(todos los campos son obligatorio, el id no porque se pone automatico)
 {
   "nombre": "Dominadas",
   "musculo": "espalda",
@@ -205,6 +214,19 @@ Respuesta:
   }
 }
 
+Respuesta si los campos no estan completos:
+
+{
+    "mensaje": "Faltan campos obligatorios."
+}
+
+Respuesta si los campos nombre, repeticione, serie son iguales:
+(al menos uno de estos campos tiene que ser diferentes)
+
+{
+    "mensaje": "Ya existe un ejercicio con ese nombre, serie y repeticiones."
+}
+
 PUT – Actualizar un ejercicio existente
 
 Método: PUT
@@ -222,7 +244,19 @@ Body → raw → JSON:
 Respuesta:
 
 {
-  "mensaje": "Ejercicio actualizado correctamente"
+    "mensaje": "Ejercicio actualizado correctamente"
+ "actualizado": (muestra el ejercicio completo con su actualizacion){
+        "nombre": "presssss",
+        "musculo": "hombros",
+        "dificultad": "media",
+        "serie": 4,
+        "repeticiones": 10,
+        "descanso": 60,
+        "equipamiento": true,
+        "tipo": "fuerza",
+        "ayuda_entrenamiento": true,
+        "id": 10
+ }
 }
 
 DELETE – Eliminar un ejercicio
@@ -235,6 +269,11 @@ Respuesta:
 
 {
   "mensaje": "Ejercicio eliminado"
+}
+
+Respuesta si el id no esta:
+{
+    "mensaje": "Ejercicio no encontrado"
 }
 
 **Conclusión**
